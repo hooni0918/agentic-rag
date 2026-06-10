@@ -1,0 +1,3 @@
+{"question": "이지훈은 어떤 개발자인가요?", "expected_answer": "TODO: 위키에 적힌 자기소개 핵심을 1~2문장으로 채우세요(예: iOS 개발자, 주력 분야 등). 위키 원문은 비공개라 placeholder 입니다.", "reference_files": ["TODO/위키-파일-경로.md"]}
+{"question": "PLFT-905 작업은 무엇이었나요?", "expected_answer": "TODO: 위키의 해당 항목 요약으로 채우세요. 점수를 지어내지 말고 실제 위키 내용 기준으로.", "reference_files": ["TODO/위키-파일-경로.md"]}
+{"question": "오늘 점심 메뉴 추천해줘", "expected_answer": "관련 정보를 찾을 수 없습니다. 다른 방식으로 질문해보시거나, 이지훈의 포트폴리오와 관련된 질문을 해주세요.", "reference_files": []}
