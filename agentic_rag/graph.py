@@ -35,7 +35,7 @@ def build_graph() -> CompiledStateGraph:
         generate → grade_generation
         grade_generation ─ useful ─→ END
                          ├ 재시도 남음 ─→ transform_query
-                         └ 재시도 소진 ─→ END (베스트에포트)
+                         └ 재시도 소진 ─→ END (베스트에포트, low_confidence 표식)
         fallback → END
     """
     workflow = StateGraph(GraphState)
@@ -76,7 +76,7 @@ def build_graph() -> CompiledStateGraph:
         {
             "useful": END,
             "transform_query": "transform_query",
-            "give_up": END,  # 재시도 소진 → 현재 답변 그대로 종료(베스트에포트)
+            "give_up": END,  # 재시도 소진 → 현재 답변 유지(베스트에포트). 소비자는 low_confidence 로 구분
         },
     )
 

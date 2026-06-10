@@ -20,7 +20,7 @@ LLM_MODEL = "gemini-2.0-flash"            # 재작성/생성/채점 공용
 EMBEDDING_DIM = 768                       # wiki_chunks.embedding VECTOR(768)
 MATCH_THRESHOLD = 0.45                    # searchSimilarChunks 와 동일
 TOP_K = 5                                 # match_count = TOP_K
-MAX_RETRIES = 2                           # 자기교정 루프 상한(종료 보장)
+MAX_RETRIES = 2                           # 자기교정 루프 상한. 문서 무관련/근거성 탈락 두 경로가 공유하는 합산 예산(종료 보장)
 
 
 def read_google_api_key() -> str:

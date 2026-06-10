@@ -27,10 +27,18 @@ def main() -> int:
     question = " ".join(sys.argv[1:])
     final = run(question)
 
+    # 재시도 소진 후에도 근거성 채점을 통과 못한 베스트에포트 답변 표식(app.py 와 동일 도출식).
+    low_confidence = (not final.get("is_fallback", False)) and (
+        final.get("generation_grounded") is False
+    )
+
     print(f"\n[질문]   {question}")
     print(f"[쿼리]   {final.get('rewritten_query', '')}")
+    if final.get("search_query"):
+        print(f"[검색쿼리] {final.get('search_query')}")
     print(f"[재시도] {final.get('retries', 0)}회")
     print(f"[폴백]   {final.get('is_fallback', False)}")
+    print(f"[저신뢰] {low_confidence}")
     print(f"\n[답변]\n{final.get('generation', '(답변 없음)')}\n")
     return 0
 
