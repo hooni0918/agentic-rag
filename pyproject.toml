@@ -1,0 +1,33 @@
+[project]
+name = "agentic-rag"
+version = "0.1.0"
+description = "mino-qa 의 직선 RAG 파이프라인을 LangGraph 자기교정 에이전트 그래프로 재구현. 같은 Supabase wiki_chunks 데이터 재사용."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "langgraph>=1.2,<2",
+    "langchain-core>=1.4,<2",
+    "langchain-google-genai>=4.2,<5",
+    "google-generativeai>=0.8,<1",
+    "supabase>=2.18,<3",
+    "pydantic>=2.10,<3",
+    "python-dotenv>=1.0,<2",
+    "langsmith>=0.4",
+]
+
+[project.optional-dependencies]
+# FastAPI 서버 (app.py). 그래프/CLI 만 쓸 거면 불필요.
+server = [
+    "fastapi>=0.115",
+    "uvicorn>=0.30",
+]
+
+[project.scripts]
+agentic-rag = "agentic_rag.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["agentic_rag"]

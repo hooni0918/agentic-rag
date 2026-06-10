@@ -1,0 +1,26 @@
+# agentic-rag 의존성
+# 버전은 2026-06 기준 PyPI 안정판 floor 로 핀. 상위 호환 허용.
+
+# 그래프 / 에이전트
+langgraph>=1.2,<2
+langchain-core>=1.4,<2
+
+# Gemini (LLM + 임베딩). ChatGoogleGenerativeAI / with_structured_output 사용.
+langchain-google-genai>=4.2,<5
+google-generativeai>=0.8,<1
+
+# 벡터스토어 (mino-qa 와 동일한 Supabase wiki_chunks / match_documents RPC 재사용)
+supabase>=2.18,<3
+
+# 데이터 모델 (채점 노드의 구조화 출력 스키마)
+pydantic>=2.10,<3
+
+# 환경변수 로딩
+python-dotenv>=1.0,<2
+
+# LangSmith 트레이싱/평가 (선택: 키 있을 때만 동작)
+langsmith>=0.4
+
+# 선택: FastAPI 서버 (app.py). 미설치여도 그래프/CLI 는 동작.
+fastapi>=0.115
+uvicorn>=0.30
