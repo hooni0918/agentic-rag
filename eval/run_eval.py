@@ -34,9 +34,13 @@ def load_golden() -> list[dict[str, Any]]:
     return rows
 
 
-def _has_todo(rows: list[dict[str, Any]]) -> bool:
-    """golden 셋이 아직 placeholder(TODO)인지 검사한다."""
-    return any("TODO" in str(r.get("expected_answer", "")) for r in rows)
+def _is_ready(row: dict[str, Any]) -> bool:
+    """이 골든 행이 placeholder(TODO)가 아니라 실제 평가 가능한 상태인지.
+
+    out-of-scope(환각차단) 케이스는 위키 원문 없이도 평가 가능하므로,
+    TODO 가 남은 portfolio 행만 건너뛰고 준비된 행은 바로 평가한다.
+    """
+    return "TODO" not in str(row.get("expected_answer", ""))
 
 
 def run_target(inputs: dict[str, Any]) -> dict[str, Any]:
@@ -97,15 +101,22 @@ def groundedness(run, example) -> dict[str, Any]:
 def main() -> int:
     """평가를 실행한다. 전제가 안 갖춰지면 안내만 하고 멈춘다(점수 날조 금지)."""
     rows = load_golden()
+    ready = [r for r in rows if _is_ready(r)]
+    skipped = len(rows) - len(ready)
 
-    if _has_todo(rows):
+    if not ready:
         print(
-            "golden_qa.jsonl 에 TODO placeholder 가 남아 있습니다.\n"
-            "위키 원문은 비공개라 정답을 채워 넣어야 의미 있는 점수가 나옵니다.\n"
-            "→ expected_answer / reference_files 를 실제 위키 기준으로 교체한 뒤 다시 실행하세요.\n"
-            "아직 측정 안 함."
+            "평가 가능한 골든 행이 없습니다 (전부 TODO placeholder).\n"
+            "위키 원문이 비공개라 expected_answer / reference_files 를 실제 위키 기준으로\n"
+            "채워야 portfolio 정확도가 나옵니다. 아직 측정 안 함."
         )
         return 1
+
+    if skipped:
+        print(
+            f"참고: TODO placeholder {skipped}행은 건너뜁니다(위키 비공개).\n"
+            f"준비된 {len(ready)}행(주로 out-of-scope 환각차단 케이스)만 평가합니다.\n"
+        )
 
     if not os.environ.get("LANGCHAIN_API_KEY"):
         print(
@@ -124,13 +135,13 @@ def main() -> int:
     if not client.has_dataset(dataset_name=dataset_name):
         dataset = client.create_dataset(dataset_name=dataset_name)
         client.create_examples(
-            inputs=[{"question": r["question"]} for r in rows],
+            inputs=[{"question": r["question"]} for r in ready],
             outputs=[
                 {
                     "expected_answer": r["expected_answer"],
                     "reference_files": r.get("reference_files", []),
                 }
-                for r in rows
+                for r in ready
             ],
             dataset_id=dataset.id,
         )
