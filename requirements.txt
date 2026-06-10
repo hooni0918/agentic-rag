@@ -5,9 +5,10 @@
 langgraph>=1.2,<2
 langchain-core>=1.4,<2
 
-# Gemini (LLM + 임베딩). ChatGoogleGenerativeAI / with_structured_output 사용.
+# Gemini. LLM 은 langchain-google-genai(ChatGoogleGenerativeAI / with_structured_output),
+# 임베딩은 google-genai 직접 호출 (google-generativeai 는 2025-11 지원 종료라 후속 SDK 사용).
 langchain-google-genai>=4.2,<5
-google-generativeai>=0.8,<1
+google-genai>=2.8,<3
 
 # 벡터스토어 (mino-qa 와 동일한 Supabase wiki_chunks / match_documents RPC 재사용)
 supabase>=2.18,<3
